@@ -66,6 +66,6 @@ function loadResults() {
 		document.getElementById("results").innerText = this.responseText;
 	}
 	else {
-		alert("Server error");
+		alert(this.responseText);
 	}
 }

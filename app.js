@@ -120,20 +120,6 @@ function sendFile(fPath, res) {
 		}
 		else {
 			let ext = getContentType(fPath, res);
-			/*let ext;
-			switch (path.extname(fPath)) {
-				case ".html":
-					ext = 'text/html';
-					break;
-				case ".css":
-					ext = 'text/css';
-					break;
-				case ".js":
-					ext = 'text/javascript';
-					break;
-				default:
-					respond(res, 400, "Unsupported file type");
-			}*/
 			if (ext) {
 				res.writeHead(200, {'Content-Type':ext});
 				res.write(data);
