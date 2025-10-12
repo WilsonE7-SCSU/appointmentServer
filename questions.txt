@@ -1,0 +1,5 @@
+Homework 3 Questions
+
+1. a) The expression .. refers to the parent directory.
+   b) According to the cp help file (accessed using cp --help), the -r flag stands for "recursive."
+      This will copy the directory you indicate with the command and the contents of any child directories.

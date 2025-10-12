@@ -1,0 +1,8 @@
+Collaboration and References Statement
+
+1. I did not collaborate with anyone else on this assignment.
+
+2. I consulted w3schools' documentation on the Button object to correct an error in index.html.
+   The schedule, cancel, and check buttons were given a type attribute instead of IDs. I looked up
+   the type attribute to confirm what the type attribute should be and correctly assigned IDs.
+   Resource URL: https://www.w3schools.com/tags/tag_button.asp
