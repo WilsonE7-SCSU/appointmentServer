@@ -1,5 +1,7 @@
 const http = require('http');
 const url = require('url');
+const fs = require('fs');
+const path = require('path');
 
 const availableTimes = {
     Monday: ["1:00", "1:30", "2:00", "2:30", "3:00", "3:30", "4:00", "4:30"],
@@ -17,11 +19,6 @@ const myServer = http.createServer(function (req, res) {
 	let urlObj = url.parse(req.url, true);
 	console.log(urlObj);
 
-	// Verify query string
-	if ('name' in urlObj.query == false || 'day' in urlObj.query == false || 'time' in urlObj.query == false) {
-		respond(res, 400, "Error: Incomplete query string. Usage: ?name=[name]&day=[day]&time=[time]");
-	}
-
 	// Check pathname
 	switch (urlObj.pathname) {
 		case "/schedule":
@@ -33,8 +30,11 @@ const myServer = http.createServer(function (req, res) {
 		case "/check":
 			check(urlObj.query, res);
 			break;
+		case "/":
+			sendFile("/index.html", res);
+			break;
 		default:
-			respond(res, 404, 'pathname unknown');
+			sendFile(urlObj.pathname, res);
 	}
 });
 
@@ -110,6 +110,54 @@ function respond(res, status, message) {
 	res.writeHead(status, {'content-type':'text/plain'});
 	res.write(message);
 	res.end();
+}
+
+function sendFile(fPath, res) {
+	let fname = "./public_html" + fPath;
+	fs.readFile(fname, function(err, data) {
+		if (err) {
+			respond(res, 404, "File not found");
+		}
+		else {
+			let ext = getContentType(fPath, res);
+			/*let ext;
+			switch (path.extname(fPath)) {
+				case ".html":
+					ext = 'text/html';
+					break;
+				case ".css":
+					ext = 'text/css';
+					break;
+				case ".js":
+					ext = 'text/javascript';
+					break;
+				default:
+					respond(res, 400, "Unsupported file type");
+			}*/
+			if (ext) {
+				res.writeHead(200, {'Content-Type':ext});
+				res.write(data);
+				res.end();
+			}
+		}
+	}
+	);
+}
+
+function getContentType(pathname, res) {
+	switch (path.extname(pathname)) {
+		case ".html":
+			return 'text/html';
+			break;
+		case ".css":
+			return 'text/css';
+			break;
+		case ".js":
+			return 'text/javascript';
+			break;
+		default:
+			respond(res, 400, "Unsupported file type");
+	}
 }
 
 myServer.listen(80, function(){console.log('listening on port 80')});
